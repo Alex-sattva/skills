@@ -1,0 +1,32 @@
+{
+  "title": "Untitled Film",
+  "titleHtml": "Untitled <em>Film</em>",
+  "kicker": "An interactive film",
+  "blurb": "One or two sentences that say what the viewer is about to follow.",
+  "aria": "Untitled Film, an interactive 3D film",
+  "palette": {
+    "warm": "#ffb45e",
+    "cool": "#8fd0ff"
+  },
+  "clock": {
+    "format": "seconds",
+    "decimals": 3,
+    "unit": " s",
+    "warmAbove": null
+  },
+  "copy": {
+    "QUESTION": "Why is the sky dark at night?",
+    "WORDS": [
+      "Why",
+      "is",
+      "the",
+      "sky",
+      "dark",
+      "at",
+      "night?"
+    ]
+  },
+  "sources": [
+    "Replace with one line per fact the film states: what, who, year."
+  ]
+}

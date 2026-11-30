@@ -1,0 +1,5 @@
+[
+ {"f":"01-example","id":1,"name":"The spark","label":"Example","clock":[0,0.004],"clockAt":2,"duration":11,"title":"Everything starts as one warm *spark.*","small":"Replace this scene. It shows the scene contract, the kit and a handoff exit."},
+ {"f":"02-next","id":2,"name":"The next place","label":"A stub","clock":[0.004,0.071],"duration":9,"enterWith":"handoff","title":"Every scene starts as a stub like this one.","small":"Write scenes/02-next.js to replace it."},
+ {"f":"03-last","id":3,"name":"The last place","label":"A stub","clock":[0.071,0.08],"duration":9,"enterWith":"pullback","title":"Then the film is *yours.*"}
+]

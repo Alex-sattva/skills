@@ -1,0 +1,12 @@
+{
+  "name": "interactive-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "shots": "node shots.mjs --both",
+    "nocap": "node shots.mjs --both --times mid --nocap --out shots-nocap",
+    "cuts": "node shots.mjs --both --cuts --at .3,.55 --out shots-cuts"
+  },
+  "devDependencies": { "playwright": "^1.65.0" }
+}

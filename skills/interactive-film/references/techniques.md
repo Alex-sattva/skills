@@ -1,7 +1,8 @@
 # Techniques
 
 These are the moves "The Longest Second" uses again and again, grouped by the problem they solve. Each names the
-scene where it appears, so you can find a worked case in the source.
+scene where it appears, so you can picture it. You don't have that film's source, and you must not copy it:
+the moves are what carry over.
 
 ## Choreography
 
@@ -123,6 +124,10 @@ scene where it appears, so you can find a worked case in the source.
   the vertex shader.
 
 ## Continuity
+
+- Pick each cut in the beat sheet, and build both sides of it. A `handoff` needs a screen or window in the old
+  scene that the camera can fly toward, and the new scene composed as what is "inside" it. A `match` needs both
+  scenes to put the same shape in the same place at the cut: check it with a shot of each side at the cut.
 
 - When two scenes share a place, the second starts exactly where the first ended: scene 2 redraws scene 1's
   frozen phone, and starts its light, exposure and camera at scene 1's last values before easing away.

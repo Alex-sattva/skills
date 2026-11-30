@@ -1,8 +1,31 @@
 # The engine
 
-Everything here was read from "The Longest Second" (one HTML file, about 390 KB, one `<script type="module">`
-of about 4,000 lines). The engine is the first ~650 lines plus a boot block at the end. The scenes sit between
-them. Write the engine first, with stub scenes, so the film runs end to end before any real scene exists.
+The engine ships with this skill in `template/` (`engine.js`, about 900 lines, plus `boot.js`). Scaffold a film
+with `scripts/new-film.mjs` and build on it; do not write an engine from this file. This file explains how the
+engine works and why, so you can use the kit, write scenes against the contract, and fix or extend the engine
+well. When this file and `template/engine.js` disagree, the code is right; fix this file.
+
+The design was first read from "The Longest Second" (one HTML file, about 390 KB, one `<script
+type="module">`), whose engine is the first ~650 lines plus a boot block at the end, with the scenes between.
+
+## The template's files
+
+- `film.json`: the title and loader words, the palette overrides, the meter (`clock: { format: 'seconds' |
+  'year' | 'count', decimals, unit, warmAbove }`) and the shared copy (`copy`: every text the story reuses;
+  each key becomes `k.<KEY>`).
+- `meta.json`: one row per scene (`f`, `id`, `name`, `label`, `clock`, `duration`, `title`, `small`,
+  `enterWith`, …). A scene with no file in `scenes/` plays as a stub built from its row.
+- `scenes/NN-name.js`: one `defineScene({...})` per file. Keep its metadata the same as its `meta.json` row.
+- `build.mjs` joins `const STORY = <film.json>`, `engine.js`, the scenes and `boot.js` into one HTML file in
+  `dist/`. `--only 4,9 --out dist/test.html` builds just those scenes and stubs the rest.
+- `shots.mjs` shoots contact sheets through `window.FILM` (`--both`, `--nocap`, `--cuts`; see `verify.md`).
+- `models.json`, `models/`, `scripts/models.mjs`, `scripts/prep_model.py`: 3D models from open libraries or
+  Blender scripts, packed into the page by `build.mjs` and used through `k.model` (see `models.md`). The
+  template imports GLTFLoader from jsDelivr through an import map only when a film has models.
+
+Of the deck's upgrades (`upgrades.md`), the template has AgX as a per-scene option (`post.agx`) beside ACES.
+It does not yet have dithering, the quality ladder with hysteresis, or parking. Add them to the template if a
+film needs them.
 
 ## File layout
 
@@ -136,6 +159,7 @@ defineScene({
   post: { bloom: .7, vignette: .75 },
   interactive: false,       // true: pointer events go to the scene, and a tap no longer means "next"
   ownEnter: false, ownExit: true, noParallax: false, enterDur: 1.7, enterWarp: 1,
+  enterWith: 'push',        // how this scene is entered: 'push' | 'handoff' | 'match' | 'pullback' (see the director)
   clockStopped: false,      // true: clock shown warm and still; 'auto': stopped unless the scene sets s.ui.clock
   hideClock: false,         // true: clock hidden except while the scene sets s.ui.clock
   scrim: 1,
@@ -180,7 +204,18 @@ still drive the rest.
 - On exit the director pushes the camera forward along its view direction by up to `0.8 × scale` (`in3(exit)`)
   and widens the fov by up to 14° (`exit²`). On enter, the new camera starts `0.8 × scale` behind its resting
   place, 14° wider, and slows forward into place (`out3`). A scene with `ownEnter`/`ownExit` does its own. With
-  the zoom-blur crossfade on top, every cut feels like flying through into the next place.
+  the zoom-blur crossfade on top, the cut feels like flying through into the next place. That is `push`.
+- The incoming scene's `enterWith` picks the cut. The others change only the camera moves and the mix pass:
+  - `handoff`: the old scene still pushes forward, toward the thing it hands off. The new scene opens out of
+    that spot as a soft growing circle, with no push of its own and a light blur. The old scene names the spot
+    by setting `s.handoff = k.ui.handoff(screen.position, cam)` during its exit (`s.exit > 0`). That gives
+    `[x, y]` in 0..1 screen space, y down, and is safe inside `camera()`. Default: the centre.
+  - `match`: no push, no blur, a straight crossfade. The two scenes put the same shape (a chip, a glowing
+    rectangle, a sphere) in the same spot and the same size at the cut. Compose both ends for it.
+  - Every cut's camera moves are sized by the scene's `scale`. A scene that opens on a close-up (a terminal a
+    metre away) needs a small `scale`, or the entry push flies through the subject.
+  - `pullback`: the reverse of `push`. The old scene backs away as it fades, and the new scene starts pushed in
+    and eases back out to its resting place. For "and now see the bigger picture".
 - During a transition the old scene's text lingers for the first 30 %. Scene panels fade out over the first 30 %
   and fade in over the last 40 %.
 - Non-interactive scenes get a small mouse parallax (the camera turns a little toward the pointer).
@@ -219,6 +254,8 @@ events instead. `pointer-events: none` on the whole overlay except the buttons a
 window.FILM = {
   ready, scene, time, count,
   seek(i, t),            // jump to scene i at t seconds and hold (paused)
+  seekCut(i, p),         // freeze the cut INTO scene i at progress p (0..1): seek scene i-1 near its end, go(i),
+                         // set the transition to p, step both scenes and render. For shooting the cuts.
   play(), pause(), next(), back(), go(i), auto(on),
   audioRunning(),
   state(),               // { scene, t, transition, paused, w, h, mobile, hdr, ms, calls, errors: [scene numbers that threw] }

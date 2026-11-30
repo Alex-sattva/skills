@@ -26,27 +26,38 @@ improvements in `references/upgrades.md` in both modes.
 
 ## How to build one
 
-1. **Story first, no code.** Pick the one concrete thing to follow and the meter. Write the beat sheet (one row
-   per scene: name, label, meter range, seconds, the line, the small line, what we see, the touch). Read
-   `references/story.md` for the shape and a worked beat sheet. Agree it with the user. For a big film, sketch
-   three or four key frames and agree those too before building.
-2. **Engine, with stub scenes.** Build the engine from `references/engine.md`: quality, HDR renderer, post chain,
-   kit, director, overlay, input, test hooks, boot. Every scene starts as a stub (a drifting cloud of points and its
-   line of copy), so the whole film runs end to end on day one. Get the transitions, text beats, clock and nav right
-   here, once.
-3. **Scenes against the contract.** Keep the source as `engine.js`, `scenes/NN-name.js`, `boot.js`, joined by a
-   small build script into one HTML file. Each scene uses only the kit and `THREE`. Scenes are independent, so they
-   can be written in parallel, one agent per scene (use `opus`, since the picture is the result). Give each agent
-   the scene contract, the kit's comments, its beat sheet row, and the names of any `k.shared` builders it must
-   define or reuse. Attach shared builders at the top level of
+1. **Story first, no code.** Pick the one concrete thing to follow, the meter, the thesis, a one-line style
+   rule, and where the objects come from: drawn in code (the default), open models from Poly Haven or Sketchfab,
+   or models Claude builds in Blender, or a mix by scene. Ask the user when the request doesn't say; realistic
+   objects need one of the last two (`references/models.md`). Write the beat sheet: one row per scene, with the columns in `references/story.md`, including where the
+   carried thing is, the hero image and how we get into the scene. Run the story checks there, then agree the
+   sheet with the user.
+2. **Scaffold from the template.** Run `node <this skill>/scripts/new-film.mjs <folder>`. The template is a
+   working engine, not an example: `engine.js` (renderer, post chain, kit, director, the four cuts, overlay,
+   input), `boot.js`, `build.mjs`, `shots.mjs`, `template.html`, `film.json` (title, palette, meter, shared
+   copy) and `meta.json` (one row per scene). Do not rewrite the engine. Fill `film.json` and `meta.json` from
+   the beat sheet, run `node build.mjs`, and every scene plays as a stub from the first minute. Change
+   `engine.js` only to fix or extend it, and then improve this skill's template too. `references/engine.md`
+   explains it.
+3. **Agree the look before anything fans out.** Build two scenes fully, yourself: the human place (usually
+   scene 1) and the hardest abstract scene. Shoot them beside the reference sheet, show the user, and agree
+   them. Then move what they share into `k.shared` look helpers: the sky, the dust, the materials, the light
+   rig, the palette in use. See "The look gate" in `references/verify.md`.
+4. **The other scenes, against the contract and the look.** One file per scene in `scenes/NN-name.js`, using
+   only the kit, `THREE` and the look helpers. Scenes can be written in parallel. Give each agent a run of
+   three or four neighbouring scenes, so one agent builds both sides of each cut. Use `opus`, since the
+   picture is the result. Give each agent the scene contract, the kit's comments, its beat sheet rows, the
+   agreed frames, and the names of the `k.shared` helpers to reuse. Attach shared builders at the top level of
    their scene file, so build order does not matter.
-4. **Sound.** One bed per scene plus a few named one-shots (`references/sound.md`).
-5. **Check.** Contact sheets of every scene at three moments, on desktop and on the phone path (`?test&q=low`),
-   through `window.FILM.seek` (`references/verify.md`). `FILM.state().errors` must be empty. Then watch it once
-   with sound.
-6. **Publish** with the Artifact tool when it is available (load `artifact-design` first). Without it, write the
-   HTML file, open it in a browser, and give the user its path. Either way: three.js from cdnjs at an exact
-   version, fonts from Google Fonts, everything else inline, so the one file works anywhere.
+5. **Sound.** One bed per scene plus a few named one-shots (`references/sound.md`).
+6. **Check.** `node shots.mjs --both`, then `--nocap` and `--cuts` (`references/verify.md`).
+   `FILM.state().errors` must be empty. Then the picture checks. The main one is a blind caption test: a fresh
+   agent sees only the frames with captions hidden and guesses each scene's line, and a scene it can't read
+   fails. Last, give the sheets and the beat sheet to a fresh reviewer (`opus`). Then ask the user to watch it
+   once with sound, on a real phone too, since you can't.
+7. **Publish** with the Artifact tool when it is available (load `artifact-design` first). Without it, open the
+   HTML file in a browser and give the user its path. Either way: three.js from cdnjs at an exact version,
+   fonts from Google Fonts, everything else inline, so the one file works anywhere.
 
 ## Rules that make it work
 
@@ -54,13 +65,25 @@ improvements in `references/upgrades.md` in both modes.
   (`ease.io3(seg(t, a, b))`). This is what lets the film be scrubbed, re-entered, warmed up and tested. Use
   `s.crossed(time)` for one-shot events and sounds.
 - **One sentence per scene**, plain enough for a twelve-year-old, with at most one warm italic `*word*`. Facts are
-  rounded and sourced.
+  rounded, and their sources live in the help card, not on screen.
+- **Two faces, few words.** The serif speaks the lines; Inter carries everything small, in sentence case; mono
+  only on a machine's screen inside the scene. One short fact under a line, no instructions, no letter-spaced
+  capitals, a wordless nav (`references/type.md`).
 - **A tiny fixed palette**: near-black ink, warm paper text, one warm accent (outgoing, the question, the
   emphasis) and one cool accent (returning, the machine). Light is mostly made, not computed: additive glowing
   points and threads pushed above 1, caught by bloom.
-- **Every cut is the same move.** The camera pushes forward through the old scene while a radial zoom blur
-  crossfades into the new one, whose camera keeps moving forward and slows into place. Scenes that share a place
+- **One signature cut, and other cuts that mean something.** The default cut (`push`) flies forward through
+  the old scene while a radial zoom blur crossfades into the new one. Keep it for "going deeper". At least a
+  third of the cuts must be something else, chosen in the beat sheet's "how we get here" column: a `handoff`
+  (a screen or object in the old scene opens into the new place), a `match` (the same shape in the same spot
+  carries across), or a `pullback` (the camera backs out to reveal a bigger place). Scenes that share a place
   hand over exactly (the next starts where the last ended).
+- **Follow one thing, present but not printed.** When the story is a journey (a process, a request, a
+  history), one thing travels through nearly every scene, so the film reads as one journey and not as a list
+  of topics. Show it in full in only a few key scenes and as a simple stand-in (a warm pulse) in the rest.
+  When there is no journey (a pitch, separate ideas), use a recurring object that returns a few times, or none.
+- **Every scene has one hero image** that explains the line with the words hidden, and fills at least a third
+  of the frame. Hold to one visual style, and save the closing image for the end.
 - **Never a flat black frame.** Every scene has a gradient sky and some drifting dust for depth.
 - **Touchable scenes also play untouched.** A script tells the story. The first real input takes over smoothly.
 - **Build everything at load.** Then warm up every scene (draw at three moments, compile, upload textures) behind
@@ -76,13 +99,18 @@ improvements in `references/upgrades.md` in both modes.
 ## References
 
 - `references/story.md`: the story shape, copy rules, interactive scenes, the beat sheet and the worked example.
-- `references/engine.md`: file layout, quality, render and post chain, kit, scene contract, director, input, boot,
-  test hooks.
+- `template/`: the working engine and build, shots and scaffold scripts (start here, via `scripts/new-film.mjs`).
+- `references/engine.md`: how the template's engine works: quality, render and post chain, kit, scene contract,
+  director and cuts, input, boot, test hooks.
 - `references/techniques.md`: choreography, cameras, glow, instancing, procedural worlds, text in 3D, interaction,
   speed, continuity.
 - `references/deck.md`: deck mode: beats, speaker notes, presenter tools, named transitions, the recap scene, offline
   packaging.
 - `references/upgrades.md`: engine improvements from the deck: dithering, AgX, quality with hysteresis, parking,
   GPU text, headless tests.
+- `references/models.md`: the three art sources, the models script, Blender-made models, `k.model` and its
+  looks (real, tone, glow), size, licences and credits.
+- `references/type.md`: the on-screen type system: two faces, the small line, callouts, labels, and the check.
 - `references/sound.md`: the generative score, and the deck's pre-rendered sound bank.
-- `references/verify.md`: contact sheets through `window.FILM`, and publishing.
+- `references/verify.md`: the look gate, contact sheets through `window.FILM`, the blind caption test and the
+  other picture checks, the fresh review, and publishing.
