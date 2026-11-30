@@ -1,6 +1,8 @@
 {
   "name": "alex-sattva",
-  "owner": { "name": "Alex-sattva" },
+  "owner": {
+    "name": "Alex-sattva"
+  },
   "metadata": {
     "description": "Skills for building cinematic, story-driven 3D pages with Claude Code."
   },
@@ -8,10 +10,22 @@
     {
       "name": "interactive-film",
       "description": "Builds an interactive film: a full-screen, scene-by-scene 3D explainer in one HTML file (three.js, bloom and grain, a generative WebAudio score), or the same engine as a cinematic 3D slide deck for a live talk.",
+      "version": "1.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/interactive-film"
+      ]
+    },
+    {
+      "name": "brand-story-site",
+      "description": "Builds a brand story website as a real Vite + three.js project: a short motion comic drawn in ink by code, with caption boxes, a hold-and-move beat and a product choice, that hands off to a Collection page.",
       "version": "1.0.0",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/interactive-film"]
+      "skills": [
+        "./skills/brand-story-site"
+      ]
     }
   ]
 }

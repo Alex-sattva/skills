@@ -14,7 +14,19 @@ It also has a deck mode: the same engine as a cinematic 3D slide deck that a pre
 talk, with speaker notes and a speaker window.
 
 Ask for it in plain words, for example "make an interactive film about how a payment moves from a card to a bank".
-The agent writes a beat sheet first and agrees it with you before building.
+The agent writes a beat sheet first and agrees it with you before building. It starts from a working engine in
+`template/`, agrees the look on two finished scenes before the rest, and checks every scene with captions hidden.
+Objects can be drawn in code, downloaded as free open models, or built in Blender, and a film can mix them.
+
+## brand-story-site
+
+Builds a brand story website as a real, deployable project (Vite and three.js). A short illustrated story,
+told like a motion comic and drawn in ink by code, ends on the product and hands off to a Collection page. It
+has a loader, an optional age gate, caption boxes with one accent word, one hold-and-move beat, one product
+choice that changes the next lines, and then the products, how to serve them, the brand story and a footer.
+Props can be free 3D models, cleaned up in Blender and credited in the footer.
+
+Ask for it in plain words, for example "make a story website for my coffee brand, like a motion comic".
 
 ## Install
 
@@ -23,6 +35,7 @@ The agent writes a beat sheet first and agrees it with you before building.
 ```
 /plugin marketplace add Alex-sattva/skills
 /plugin install interactive-film@alex-sattva
+/plugin install brand-story-site@alex-sattva
 ```
 
 **Any agent that supports the open skills format:**
@@ -31,14 +44,15 @@ The agent writes a beat sheet first and agrees it with you before building.
 npx skills add Alex-sattva/skills
 ```
 
-**By hand:** copy `skills/interactive-film` into `~/.claude/skills/` (for you) or `.claude/skills/` (for one
+**By hand:** copy `skills/interactive-film` or `skills/brand-story-site` into `~/.claude/skills/` (for you) or `.claude/skills/` (for one
 project).
 
-## What it needs
+## What they need
 
-A browser with WebGL 2. The film loads three.js from cdnjs and fonts from Google Fonts. Checking the film uses
-Playwright to take screenshots of every scene. On claude.ai the film is published with the Artifact tool;
-elsewhere it is a single HTML file you open in a browser or put on any static host.
+A browser with WebGL 2, and Node.js. The film loads three.js from cdnjs and fonts from Google Fonts, and the
+brand site installs them with npm. Both check their work with Playwright screenshots of every scene. 3D models
+need Blender installed; without it, everything is drawn in code. A film is a single HTML file (published with
+the Artifact tool on claude.ai, or opened in any browser); a brand site builds to static files for any host.
 
 ## License
 

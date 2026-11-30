@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Story</title>
+  <meta name="description" content="An illustrated story, then the collection.">
+  <meta name="theme-color" content="#17130f">
+  <!-- Free Google Fonts. Change the families here and in brand.fonts (src/content.js) together. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Federo&display=swap">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="gl" role="img" aria-label="An illustrated story drawn in ink"></canvas>
+    <div id="title" aria-hidden="true"><h1 class="display"><span class="l1"></span><span class="l2"></span></h1></div>
+    <p id="begin">Scroll, swipe or press space</p>
+    <div id="captions" aria-live="polite"></div>
+    <div id="hint" aria-hidden="true"><span>Hold &amp; move</span></div>
+    <div id="choices" role="group" aria-label="Choose one"></div>
+    <div id="end">
+      <button id="end-collection" class="btn" type="button">Explore the collection</button>
+      <button id="end-again" class="link" type="button">Watch again</button>
+    </div>
+    <nav id="nav" aria-label="Story">
+      <button id="back" type="button" aria-label="Previous panel">&#8249;</button>
+      <div id="progress"><i></i></div>
+      <button id="next" type="button" aria-label="Next panel">&#8250;</button>
+    </nav>
+  </main>
+
+  <section id="collection" aria-label="Collection"></section>
+
+  <header id="top">
+    <a class="logo display" href="./" data-brand>Brand</a>
+    <div class="toggle" role="group" aria-label="View">
+      <button type="button" data-view="experience" aria-pressed="true">Experience</button>
+      <button type="button" data-view="collection" aria-pressed="false">Collection</button>
+    </div>
+    <button id="snd" type="button" aria-label="Sound" aria-pressed="false">
+      <svg viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="5" width="2" height="4"/><rect x="5" y="2" width="2" height="10"/><rect x="9" y="0" width="2" height="14"/><rect x="13" y="3" width="2" height="8"/><rect x="17" y="5" width="2" height="4"/></svg>
+    </button>
+  </header>
+
+  <div id="loader">
+    <div class="box">
+      <div class="mark display" data-brand>Brand</div>
+      <div class="bar"><i></i></div>
+      <p class="st">Loading</p>
+      <div class="go">
+        <button id="go-snd" class="btn" type="button">Enter with sound</button>
+        <button id="go-mute" class="link" type="button">Enter without sound</button>
+      </div>
+      <div id="gate">
+        <h2 class="display"><span class="q1"></span><span class="q2"></span></h2>
+        <div class="yn"><button id="gate-yes" class="btn" type="button">Yes</button><button id="gate-no" class="btn ghost" type="button">No</button></div>
+        <p class="refused" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

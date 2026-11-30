@@ -1,0 +1,24 @@
+[
+  {
+    "id": "oil-lamp",
+    "file": "models/oil-lamp.glb",
+    "title": "Vintage Oil Lamp",
+    "author": "Monsta3D",
+    "licence": "CC0",
+    "source": "Poly Haven",
+    "link": "https://polyhaven.com/a/vintage_oil_lamp",
+    "licenceLink": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "materials": [
+      "vintage_oil_lamp",
+      "vintage_oil_lamp_flame",
+      "vintage_oil_lamp_glass"
+    ],
+    "size": {
+      "width": 0.115,
+      "depth": 0.115,
+      "height": 0.42
+    },
+    "tris": 5997,
+    "animations": []
+  }
+]
